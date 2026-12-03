@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #fbf7ee;
+  --color-paper: #f4ecda;
+  --color-ink: #1c1815;
+  --color-ink-muted: #5a5147;
+  --color-hairline: #e2d6be;
+  --color-marigold: #f2b705;
+  --color-marigold-deep: #d99b00;
+  --color-terracotta: #d95d24;
+  --color-sage: #3d7a5a;
+  --color-cobalt: #3a5fa0;
+  --color-plum: #8c3b66;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  button:not(:disabled):active,
+  a[href]:active {
+    transform: scale(0.96);
+  }
+}
+
+/* Custom subtle paper grain & folder tab geometry */
+.folder-tab-clip {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
